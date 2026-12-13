@@ -1,0 +1,9 @@
+npx eas-cli@latest build -p ios --profile production --clear-cache
+npx eas-cli@latest submit -p ios --latest
+
+
+
+
+
+export NODE_OPTIONS=--max-old-space-size=4096
+npx expo start --web --clear

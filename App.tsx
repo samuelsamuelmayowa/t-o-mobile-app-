@@ -1,20 +1,9 @@
+﻿import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SessionProvider } from './src/session';
+import { Navigation } from './src/navigation';
+import { PortalProvider } from './src/PortalProvider';
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+  return <SafeAreaProvider><SessionProvider><PortalProvider><StatusBar style="dark" /><Navigation /></PortalProvider></SessionProvider></SafeAreaProvider>;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
